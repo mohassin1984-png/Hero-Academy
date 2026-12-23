@@ -2588,5 +2588,30 @@ var root=document.getElementById('batoolArabic');
 if(root)new MutationObserver(function(){if(!root.classList.contains('hide'))render()}).observe(root,{attributes:true,attributeFilter:['class','hidden']});
 render();
 })();</script>
-</body></html>
+<script>(()=>{'use strict';
+const byId=id=>document.getElementById(id);
+const map={mathBack:'hishamSubjectHub',hsSubjects:'hishamSubjectHub',hishamBackSubjects:'hishamSubjectHub',arBack:'hishamSubjectHub',bmBack:'batoolSubjectHub',batoolBackSubjects:'batoolSubjectHub',baBackHub:'batoolSubjectHub',bsSubjects:'batoolSubjectHub',globalHomeButton:'v20menu',hishamHubHome:'v20menu',batoolHubHome:'v20menu',aliHubHome:'v20menu',hsHome:'v20menu',v20Home:'v20menu',v20Back:'v20menu'};
+const entryMap={hishamMathEnter:'hishamMath',hishamScienceEnter:'hishamScience',hishamArabicEnter:'hishamArabic',batoolArabicEnter:'batoolArabic',batoolMathEnter:'batoolMath',batoolScienceEnter:'batoolScience'};
+const flags=['hero-inner-hisham','hero-finger-open','v619-active','v61-central-open','v17-lughati-page'];
+function open(id){const dest=byId(id);if(!dest)return;
+ document.querySelectorAll('section.card').forEach(e=>{e.classList.add('hide');e.style.display='none'});
+ ['heroFingerScreen','v619Quiz'].forEach(k=>{const e=byId(k);if(e){e.hidden=true;e.style.display='none'}});
+ for(const k of flags)document.body.classList.remove(k);
+ // Clear stale overlays and transient states from competing legacy routers.
+ const reminder=byId('heroDailyReminder');if(reminder)reminder.hidden=true;
+ if(id==='v20menu'){
+  document.body.classList.remove('hero-student-mode');
+  dest.style.setProperty('display','block','important');dest.style.setProperty('visibility','visible','important');
+ }else{
+  document.body.classList.add('hero-student-mode');
+  const menu=byId('v20menu');if(menu){menu.style.setProperty('display','none','important');menu.style.setProperty('visibility','hidden','important')}
+  dest.classList.remove('hide');dest.style.setProperty('display','block','important');
+ }
+ window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{const button=e.target.closest('button');if(!button)return;const entry=entryMap[button.id];if(entry){setTimeout(()=>{const target=byId(entry);if(target&&!target.getClientRects().length)open(entry)},40);return}const dest=map[button.id];if(!dest)return;e.preventDefault();e.stopImmediatePropagation();open(dest)},true);
+window.HeroNavRepair={open};
+const style=document.createElement('style');style.textContent='body.hero-student-mode #v20menu{display:none!important;pointer-events:none!important}body:not(.hero-student-mode) #v20menu{pointer-events:auto}';document.head.append(style);
+})();
+</script></body></html>
 
